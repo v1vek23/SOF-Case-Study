@@ -1,6 +1,6 @@
 # Independent verification findings
 
-The Table 2 and size-extension reviews were performed separately with Claude Code on saved outputs. They checked the arithmetic and timing independently of the production summaries. The historical Table 2 review is preserved in Git. The findings below distinguish verified discrepancies from choices the paper leaves open. [Original Table 2 review](https://github.com/v1vek23/SOF-Case-Study/blob/4dcb5063df4dcc2365a45478db352083d62132a1/docs/claude_audit_01.md)
+The Table 2 and size-extension reviews were performed separately with Claude Code on saved outputs. They checked the arithmetic and timing independently of the production summaries. The historical Table 2 review is preserved in Git. The findings below distinguish verified discrepancies from choices the paper leaves open. The original Table 2 review is retained in the private development archive. The findings and corrections relevant to this version are summarized below.
 
 ## Table 2
 
