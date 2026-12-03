@@ -1,0 +1,5 @@
+jkp 120/36: original conventions reproduce all three metrics and cohort counts
+jkp 60/36: original conventions reproduce all three metrics and cohort counts
+cz 120/36: original conventions reproduce all three metrics and cohort counts
+cz 60/36: original conventions reproduce all three metrics and cohort counts
+Reconstructed 28 variant summaries and 252 decade rows from saved cohorts.

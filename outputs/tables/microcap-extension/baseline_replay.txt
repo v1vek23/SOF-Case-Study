@@ -1,0 +1,1 @@
+Fresh post-extension rerun: all 28 Table 2 summary rows byte-identical to the freeze run.

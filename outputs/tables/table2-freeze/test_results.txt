@@ -1,0 +1,28 @@
+test_count_denominators_zero_pc_and_nonrandom_exclusions (test_table2_audit_fixes.AuditFixTests.test_count_denominators_zero_pc_and_nonrandom_exclusions) ... ok
+test_missing_policies_hold_exposures_fixed (test_table2_audit_fixes.AuditFixTests.test_missing_policies_hold_exposures_fixed) ... ok
+test_rank_cap_with_more_factors_than_months (test_table2_audit_fixes.AuditFixTests.test_rank_cap_with_more_factors_than_months) ... ok
+test_raw_projection_uses_full_covariance (test_table2_audit_fixes.AuditFixTests.test_raw_projection_uses_full_covariance) ... ok
+test_training_fit_unchanged_by_future_market_and_factor_gaps (test_table2_audit_fixes.AuditFixTests.test_training_fit_unchanged_by_future_market_and_factor_gaps) ... ok
+test_capm_ols_intercept_and_signed_threshold (test_table2_baseline.Table2Tests.test_capm_ols_intercept_and_signed_threshold) ... ok
+test_complete_nonconstant_factors_only (test_table2_baseline.Table2Tests.test_complete_nonconstant_factors_only) ... ok
+test_correlation_scaling_and_projection_preserve_means (test_table2_baseline.Table2Tests.test_correlation_scaling_and_projection_preserve_means) ... ok
+test_exact_calendar_windows (test_table2_baseline.Table2Tests.test_exact_calendar_windows) ... ok
+test_oos_missingness_and_return_changes_leave_training_fit_unchanged (test_table2_baseline.Table2Tests.test_oos_missingness_and_return_changes_leave_training_fit_unchanged) ... ok
+test_pca_uses_all_eligible_factors_even_when_only_one_passes (test_table2_baseline.Table2Tests.test_pca_uses_all_eligible_factors_even_when_only_one_passes) ... ok
+test_rank_failure_is_explicit (test_table2_baseline.Table2Tests.test_rank_failure_is_explicit) ... ok
+test_sharpe_sample_sd_annualization_and_missing_held_weights (test_table2_baseline.Table2Tests.test_sharpe_sample_sd_annualization_and_missing_held_weights) ... ok
+test_tangency_matches_analytic_solution_and_target_volatility (test_table2_baseline.Table2Tests.test_tangency_matches_analytic_solution_and_target_volatility) ... ok
+test_three_summaries_use_the_same_scored_cohorts (test_table2_baseline.Table2Tests.test_three_summaries_use_the_same_scored_cohorts) ... ok
+test_zero_pc_failure_is_explicit (test_table2_baseline.Table2Tests.test_zero_pc_failure_is_explicit) ... ok
+test_corrected_primary_golden_values (test_table2_golden.Table2GoldenTests.test_corrected_primary_golden_values) ... ok
+test_cz_ids_signs_weights_and_long_short_reconciliation (test_validate_data.SourceDataTests.test_cz_ids_signs_weights_and_long_short_reconciliation) ... ok
+test_downloaded_panel_coverage (test_validate_data.SourceDataTests.test_downloaded_panel_coverage) ... ok
+test_duplicate_record_is_rejected (test_validate_data.SourceDataTests.test_duplicate_record_is_rejected) ... ok
+test_french_months_and_unit_conversion (test_validate_data.SourceDataTests.test_french_months_and_unit_conversion) ... ok
+test_jkp_sign_applied_once_to_capped_weighted_returns (test_validate_data.SourceDataTests.test_jkp_sign_applied_once_to_capped_weighted_returns) ... ok
+test_prepared_rows_match_report_and_keep_existing_missing_values (test_validate_data.SourceDataTests.test_prepared_rows_match_report_and_keep_existing_missing_values) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 32.487s
+
+OK

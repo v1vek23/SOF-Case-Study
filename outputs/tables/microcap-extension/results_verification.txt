@@ -1,0 +1,2 @@
+120/36: rebuilt 645 paired scores and verified calendar cost scenarios
+60/36: rebuilt 595 paired scores and verified calendar cost scenarios

@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.*
+handoff.md
+*.pdf
+*.csv
+*.tsv
+*.parquet
+*.zip
+*.xlsx
+/data/
+/datasets/
+/downloads/

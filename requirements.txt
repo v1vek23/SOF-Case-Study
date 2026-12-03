@@ -1,0 +1,7 @@
+# Core dependencies. The lock files pin versions for reproduced runs.
+numpy
+pandas
+pyarrow
+statsmodels
+pytest
+openpyxl==3.1.5

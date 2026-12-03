@@ -1,0 +1,4 @@
+120/36: original primary weights, exposures and returns unchanged exactly
+120/36: verified 645 primary pairs, 661 fixed-five pairs and fixed five on primary dates, calendar path, charges, bootstrap and phase sensitivities
+60/36: original primary weights, exposures and returns unchanged exactly
+60/36: verified 595 primary pairs, 661 fixed-five pairs and fixed five on primary dates, calendar path, charges, bootstrap and phase sensitivities
