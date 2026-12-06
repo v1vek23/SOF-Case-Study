@@ -1,6 +1,6 @@
 # Independent verification findings
 
-The Table 2 and size-extension reviews were performed separately with Claude Code on saved outputs. They checked the arithmetic and timing independently of the production summaries. The historical Table 2 review is preserved in Git. The findings below distinguish verified discrepancies from choices the paper leaves open. The original Table 2 review is retained in the private development archive. The findings and corrections relevant to this version are summarized below.
+The Table 2 and size-extension reviews were performed separately with Claude Code on saved outputs. They checked the arithmetic and timing independently of the production summaries. The separate private development repository holds the original Table 2 audit. The clean submission repository’s Git history starts after that audit. The findings below distinguish verified discrepancies from choices the paper leaves open.
 
 ## Table 2
 

@@ -44,6 +44,12 @@ export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
+## Reproducibility notes
+
+The full pipeline was successfully reproduced on macOS 15 (Apple Silicon) using Python 3.12, with all 33 tests passing. Other operating systems have not been independently verified. Small numerical differences may occur across platforms due to differences in numerical libraries.
+
+The project also relies on historical datasets hosted by external providers. If a provider changes or removes a file, the download or checksum verification may fail even if the research code is unchanged.
+
 The runs save detailed results under `data/`. Committed tables and figures are in `outputs/`, and the methodology and full results are in `docs/`.
 
 ## Limitations
