@@ -1,0 +1,118 @@
+name: Reproduce SOF case study
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    # Match the macOS ARM64 platform used for the frozen research results.
+    runs-on: macos-15
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      VECLIB_MAXIMUM_THREADS: "1"
+      MPLBACKEND: Agg
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install pinned dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip --disable-pip-version-check install --no-cache-dir -r requirements-plots.lock
+
+      - name: Download and verify pinned source data
+        run: |
+          test ! -e data/raw
+          if ! .venv/bin/python -m src.download_public_data; then
+            .venv/bin/python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          from src.download_public_data import SOURCES
+
+          for filename, (url, _) in SOURCES.items():
+              if not (Path("data/raw") / filename).is_file():
+                  print(f"::error::Download or checksum verification failed for {filename} ({urlsplit(url).hostname}). See the traceback above.")
+                  break
+          PY
+            exit 1
+          fi
+
+      - name: Validate and prepare research data
+        run: .venv/bin/python -m src.validate_data
+
+      - name: Reconstruct Table 2
+        run: .venv/bin/python -m experiments.table2_audit_fixes
+
+      - name: Run the Table 2 verifier
+        run: .venv/bin/python -m experiments.verify_table2_audit
+
+      - name: Run the size extension and fixed-five-PC sensitivity
+        run: .venv/bin/python -m experiments.03_size_bucket_extension
+
+      - name: Run the extension verifier
+        run: .venv/bin/python -m experiments.verify_size_bucket_extension
+
+      - name: Regenerate all three figures
+        run: |
+          .venv/bin/python -m experiments.plot_size_bucket_extension --figure-dir data/submission-check-figures
+          for figure in outputs/figures/microcap-extension/*.png; do
+            test -s "data/submission-check-figures/${figure##*/}"
+          done
+
+      - name: Run all 33 automated tests
+        run: |
+          set -o pipefail
+          .venv/bin/python -m unittest discover -s tests -v 2>&1 | tee "$RUNNER_TEMP/sof-tests.log"
+          grep -E '^Ran 33 tests in ' "$RUNNER_TEMP/sof-tests.log"
+
+      - name: Compare regenerated numerical results to committed results
+        run: |
+          .venv/bin/python - <<'PY'
+          import json
+          import math
+          from pathlib import Path
+
+          pairs = (
+              ("table2-audit-fixes/summary.json", "table2-audit-fixes/summary.json"),
+              ("table2-audit-fixes/primary_summary.json", "table2-freeze/primary_summary.json"),
+              ("extension-audit-fixes/results.json", "extension-audit-fixes/results.json"),
+          )
+
+          def compare(actual, expected, location):
+              if type(actual) is not type(expected):
+                  raise AssertionError(f"{location}: type mismatch")
+              if isinstance(expected, dict):
+                  if actual.keys() != expected.keys():
+                      raise AssertionError(f"{location}: different keys")
+                  for key in expected:
+                      compare(actual[key], expected[key], f"{location}.{key}")
+              elif isinstance(expected, list):
+                  if len(actual) != len(expected):
+                      raise AssertionError(f"{location}: different row count")
+                  for index, (value, reference) in enumerate(zip(actual, expected)):
+                      compare(value, reference, f"{location}[{index}]")
+              elif isinstance(expected, float):
+                  if not math.isclose(actual, expected, rel_tol=1e-8, abs_tol=1e-10):
+                      raise AssertionError(f"{location}: outside numerical tolerance")
+              elif actual != expected:
+                  raise AssertionError(f"{location}: differs from the committed value")
+
+          for rebuilt, committed in pairs:
+              actual = json.loads((Path("data") / rebuilt).read_text())
+              expected = json.loads((Path("outputs/tables") / committed).read_text())
+              compare(actual, expected, committed)
+              print(f"Matched {committed}")
+          PY
